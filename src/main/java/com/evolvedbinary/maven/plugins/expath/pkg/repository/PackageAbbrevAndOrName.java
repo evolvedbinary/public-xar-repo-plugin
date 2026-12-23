@@ -38,7 +38,7 @@ class PackageAbbrevAndOrName {
     }
 
     @Override
-    public boolean equals(final Object o) {
+    public boolean equals(@Nullable final Object o) {
         if (o == null || getClass() != o.getClass()) {
             return false;
         }

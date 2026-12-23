@@ -25,6 +25,7 @@
  */
 package com.evolvedbinary.maven.plugins.expath.pkg.repository;
 
+import javax.annotation.Nullable;
 import java.util.Objects;
 
 class PackageAbbrevOrName {
@@ -53,7 +54,7 @@ class PackageAbbrevOrName {
     }
 
     @Override
-    public boolean equals(final Object o) {
+    public boolean equals(@Nullable final Object o) {
         if (o == null || getClass() != o.getClass()) {
             return false;
         }

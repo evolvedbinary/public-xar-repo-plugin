@@ -79,9 +79,9 @@ class MojoUtils {
         return null;
     }
 
-    private static boolean isNonProxyHost(final Proxy proxy, final String host) {
+    private static boolean isNonProxyHost(final Proxy proxy, @Nullable final String host) {
         final String nonProxyHosts  = proxy.getNonProxyHosts();
-        if (host != null && nonProxyHosts != null && nonProxyHosts.length() > 0) {
+        if (host != null && nonProxyHosts != null && !nonProxyHosts.isEmpty()) {
             for (final StringTokenizer tokenizer = new StringTokenizer(nonProxyHosts, "|"); tokenizer.hasMoreTokens(); ) {
                 String pattern = tokenizer.nextToken();
                 pattern = pattern.replace(".", "\\.").replace("*", ".*");

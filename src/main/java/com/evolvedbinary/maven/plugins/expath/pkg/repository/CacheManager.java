@@ -91,13 +91,13 @@ class CacheManager {
             return null;
         }
 
-        final SemanticVersion pkgVersion = pkg.getVersion() != null ? SemanticVersion.parse(pkg.getVersion()) : null;
-        final SemanticVersion pkgSemanticVersion = pkg.getSemanticVersion() != null ? SemanticVersion.parse(pkg.getSemanticVersion()) : null;
-        final SemanticVersion pkgSemanticVersionMin = pkg.getSemanticVersionMin() != null ? SemanticVersion.parse(pkg.getSemanticVersionMin()) : null;
-        final SemanticVersion pkgSemanticVersionMax = pkg.getSemanticVersionMax() != null ? SemanticVersion.parse(pkg.getSemanticVersionMax()) : null;
+        @Nullable final SemanticVersion pkgVersion = pkg.getVersion() != null ? SemanticVersion.parse(pkg.getVersion()) : null;
+        @Nullable final SemanticVersion pkgSemanticVersion = pkg.getSemanticVersion() != null ? SemanticVersion.parse(pkg.getSemanticVersion()) : null;
+        @Nullable final SemanticVersion pkgSemanticVersionMin = pkg.getSemanticVersionMin() != null ? SemanticVersion.parse(pkg.getSemanticVersionMin()) : null;
+        @Nullable final SemanticVersion pkgSemanticVersionMax = pkg.getSemanticVersionMax() != null ? SemanticVersion.parse(pkg.getSemanticVersionMax()) : null;
 
         SemanticVersion latestVersion = SemanticVersion.parse("0.0.0");
-        Path latestVersionPath = null;
+        @Nullable Path latestVersionPath = null;
 
         for (final PackageInfo cachedPackageInfo : cachedPackageInfos) {
 

@@ -31,6 +31,7 @@ import org.w3c.dom.NodeList;
 import org.xml.sax.InputSource;
 import org.xml.sax.SAXException;
 
+import javax.annotation.Nullable;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.ParserConfigurationException;
 import javax.xml.transform.TransformerException;
@@ -167,7 +168,7 @@ class PackageDb {
 
     private static void addToDb(final Map<PackageAbbrevOrName, Set<String>> db,
             final PackageAbbrevOrName key, final PackageInfo pkgInfo) {
-        Set<String> currentEntry = db.get(key);
+        @Nullable Set<String> currentEntry = db.get(key);
         if (currentEntry == null) {
             currentEntry = new LinkedHashSet<>();
             db.put(key, currentEntry);

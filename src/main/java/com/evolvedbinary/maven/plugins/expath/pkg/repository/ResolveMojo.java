@@ -132,7 +132,7 @@ public class ResolveMojo extends AbstractMojo {
     /**
      * List of proxies which is lazily instantiated by {@link #getProxies()}.
      */
-    private @Nullable List<Proxy> proxies = null;
+    @Nullable private List<Proxy> proxies = null;
 
 
     public ResolveMojo() {
@@ -184,7 +184,7 @@ public class ResolveMojo extends AbstractMojo {
     private Path resolvePackage(final Package pkg) throws MojoExecutionException, MojoFailureException {
         final Path outputDirectoryPath = outputDirectory.toPath();
         try {
-            final CacheManager cacheManager;
+            @Nullable final CacheManager cacheManager;
             if (cache) {
                 final Path cacheDir = Optional.ofNullable(cacheDirectory).map(File::toPath)
                         .orElseGet(() -> Paths.get(this.session.getLocalRepository().getBasedir()).resolve(".cache").resolve("expath-package-repository-plugin"));
@@ -304,7 +304,7 @@ public class ResolveMojo extends AbstractMojo {
             final DocumentBuilder builder = DOCUMENT_BUILDER_FACTORY.newDocumentBuilder();
             try (final InputStream is = response.getEntity().getContent()) {
                 final Document document = builder.parse(is);
-                final Element root = document.getDocumentElement();
+                @Nullable final Element root = document.getDocumentElement();
                 if (root == null || !root.getLocalName().equals("found")) {
                     getLog().error("Received package info from server is invalid for URI: " + uri);
                     return null;
