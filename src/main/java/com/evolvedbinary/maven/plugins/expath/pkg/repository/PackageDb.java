@@ -25,8 +25,6 @@
  */
 package com.evolvedbinary.maven.plugins.expath.pkg.repository;
 
-import org.apache.commons.io.input.CloseShieldInputStream;
-import org.apache.commons.io.output.CountingOutputStream;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
@@ -127,7 +125,7 @@ class PackageDb {
                 final Map<PackageAbbrevOrName, Set<String>> db;
                 if (randomAccessFile.length() > 0) {
                     // NOTE: no need to close as opened on file descriptor, we also shield against loadDb closing the stream
-                    final InputStream is = new CloseShieldInputStream(new FileInputStream(randomAccessFile.getFD()));
+                    final InputStream is = new CloseShieldedInputStream(new FileInputStream(randomAccessFile.getFD()));
                     db = loadDb(is);
                 } else {
                     // new db
@@ -154,7 +152,7 @@ class PackageDb {
                 saveDb(db, os);
 
                 // truncate any remaining bytes
-                randomAccessFile.setLength(os.getByteCount());
+                randomAccessFile.setLength(os.getBytesWritten());
 
             } finally {
                 // check an exception has not closed the channel
